@@ -1,42 +1,34 @@
+---
 # rp3.local global config
 global:
-  scrape_interval: 15s
+  scrape_interval: 1m
   scrape_timeout: 10s
-  evaluation_interval: 15s
+  evaluation_interval: 1m
+# Alertmanager configuration
 alerting:
   alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+# Scrape configs
 scrape_configs:
   - job_name: "prometheus"
     static_configs:
-    - targets:
-      - localhost:9090
-      labels:
-       app: "prometheus"
-    scrape_native_histograms: true
-  - job_name: "49house"
+      - targets: ['localhost:9090']
+#    labels:
+#      app: "prometheus"
+#    scrape_native_histograms: true
+  - job_name: "netzero-primary-router"
+    scrape_interval: 30s
     scheme: https
     tls_config:
       insecure_skip_verify: true
     static_configs:
-    - targets:
-      - 49house.49house.internal:9100
-#- job_name: node_exporter-rp3
-#  static_configs:
-#  - targets:
-#    - node_exporter-rp3:9100
-#- job_name: prometheus
-#  static_configs:
-#    - targets:
-#      - prometheus-rp3:9090
-#- job_name: grafana_metrics-rp3
-#  static_configs:
-#    - targets:
-#      - grafana-rp3:3000
-#- job_name: cadvisor-rp3
-#  static_configs:
-#    - targets:
-#      - cadvisor-rp3:8080
-#- job_name: le8450
-#  static_configs:
-#  - targets:
-#    - le8450.49house.internal:9100
+      - targets: ['netzero.49house.internal:9100']
+  - job_name: "netone-wifi-router"
+    scrape_interval: 30s
+    scheme: https
+    tls_config:
+      insecure_skip_verify: true
+    static_configs:
+      - targets: ['netone.49house.internal:9100']
